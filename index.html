@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: #1a0a2e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* CONFETTI */
+        .confetti {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            top: -10px;
+            border-radius: 2px;
+            animation: fall linear infinite;
+            opacity: 0;
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* SLIDES */
+        .slide {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 30px;
+            width: 100%;
+            height: 100vh;
+        }
+        .slide.active { display: flex; }
+
+        /* CAKE */
+        .cake-wrap { position: relative; margin-bottom: 30px; }
+
+        .plate {
+            width: 260px;
+            height: 20px;
+            background: #c0a080;
+            border-radius: 50%;
+            margin: 0 auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .cake {
+            position: relative;
+            width: 220px;
+            height: 100px;
+            background: linear-gradient(180deg, #8B4513, #6B3410);
+            border-radius: 0 0 16px 16px;
+            margin: 0 auto;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .frosting-top {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            height: 40px;
+            background: linear-gradient(180deg, #fff5f8, #ffccd5);
+            border-radius: 50% 50% 0 0;
+            box-shadow: 0 -2px 8px rgba(255,150,150,0.2);
+        }
+
+        .drip {
+            position: absolute;
+            bottom: -12px;
+            width: 14px;
+            height: 20px;
+            background: #ffccd5;
+            border-radius: 0 0 50% 50%;
+        }
+        .drip:nth-child(1) { left: 20px; }
+        .drip:nth-child(2) { left: 55px; }
+        .drip:nth-child(3) { left: 95px; }
+        .drip:nth-child(4) { left: 135px; }
+        .drip:nth-child(5) { left: 170px; }
+
+        .layer-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            top: 50%;
+        }
+
+        /* CANDLES */
+        .candles {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            position: absolute;
+            top: -70px;
+            width: 100%;
+        }
+
+        .candle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .flame {
+            width: 14px;
+            height: 22px;
+            background: radial-gradient(ellipse at bottom, #fff176, #ffab00, #e65100);
+            border-radius: 50% 50% 30% 30%;
+            animation: flicker 0.6s ease-in-out infinite alternate;
+            transition: all 0.3s;
+            margin-bottom: 2px;
+        }
+
+        @keyframes flicker {
+            0% { transform: scaleX(1) scaleY(1) rotate(-2deg); }
+            100% { transform: scaleX(0.85) scaleY(1.1) rotate(2deg); }
+        }
+
+        .flame.out {
+            opacity: 0;
+            transform: translateY(-15px) scale(0.3);
+            animation: none;
+        }
+
+        .candle-body {
+            width: 10px;
+            height: 36px;
+            border-radius: 4px;
+        }
+        .candle:nth-child(1) .candle-body { background: linear-gradient(180deg, #ff8a80, #e53935); }
+        .candle:nth-child(2) .candle-body { background: linear-gradient(180deg, #80d8ff, #0288d1); }
+        .candle:nth-child(3) .candle-body { background: linear-gradient(180deg, #ccff90, #558b2f); }
+
+        .candle-tip {
+            width: 10px;
+            height: 6px;
+            background: #555;
+            border-radius: 2px 2px 0 0;
+        }
+
+        /* SMOKE */
+        .smoke {
+            display: none;
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(transparent, rgba(200,200,200,0.6));
+            border-radius: 4px;
+            animation: rise 1s ease-out forwards;
+            margin-bottom: 2px;
+        }
+        @keyframes rise {
+            0% { opacity: 0.8; transform: translateY(0) scaleX(1); }
+            100% { opacity: 0; transform: translateY(-20px) scaleX(2); }
+        }
+
+        /* TAP HINT */
+        .hint {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 24px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.9; }
+        }
+
+        /* SLIDE 2 */
+        #slide2 h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            color: #fff;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        #slide2 p {
+            color: rgba(255,255,255,0.7);
+            font-size: 1rem;
+            max-width: 320px;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        /* SLIDE 3 */
+        #slide3 h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        #slide3 p {
+            color: rgba(255,255,255,0.7);
+            font-size: 1rem;
+            max-width: 300px;
+            line-height: 1.8;
+        }
+
+        /* BUTTON */
+        .btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            padding: 12px 28px;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.6);
+        }
+
+        /* STARS */
+        .stars {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STARS BACKGROUND -->
+    <div class="stars" id="stars"></div>
+
+    <!-- SLIDE 1 -->
+    <div class="slide active" id="slide1">
+        <div class="cake-wrap">
+            <div class="candles">
+                <div class="candle" onclick="blowOut(this)">
+                    <div class="smoke"></div>
+                    <div class="flame"></div>
+                    <div class="candle-tip"></div>
+                    <div class="candle-body"></div>
+                </div>
+                <div class="candle" onclick="blowOut(this)">
+                    <div class="smoke"></div>
+                    <div class="flame"></div>
+                    <div class="candle-tip"></div>
+                    <div class="candle-body"></div>
+                </div>
+                <div class="candle" onclick="blowOut(this)">
+                    <div class="smoke"></div>
+                    <div class="flame"></div>
+                    <div class="candle-tip"></div>
+                    <div class="candle-body"></div>
+                </div>
+            </div>
+            <div class="cake">
+                <div class="frosting-top">
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                </div>
+                <div class="layer-line"></div>
+            </div>
+            <div class="plate"></div>
+        </div>
+        <p class="hint">Tap the flames to blow them out</p>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide" id="slide2">
+        <h1>Happy Birthday</h1>
+        <p>To my amazing sister — you make every ordinary day feel like something worth celebrating.</p>
+        <button class="btn" onclick="nextSlide(3)">Continue</button>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide" id="slide3">
+        <h1>Stay Wonderful</h1>
+        <p>Here's to another year of you being exactly who you are. Love you always.</p>
+    </div>
+
+    <script>
+        // Generate stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.width = star.style.height = (Math.random() * 2 + 1) + 'px';
+            starsContainer.appendChild(star);
+        }
+
+        // Blow out candle
+        function blowOut(candle) {
+            const flame = candle.querySelector('.flame');
+            const smoke = candle.querySelector('.smoke');
+            if (flame.classList.contains('out')) return;
+            flame.classList.add('out');
+            smoke.style.display = 'block';
+            setTimeout(() => { smoke.style.display = 'none'; }, 1000);
+            checkAllOut();
+        }
+
+        function checkAllOut() {
+            const allOut = Array.from(document.querySelectorAll('.flame')).every(f => f.classList.contains('out'));
+            if (allOut) {
+                launchConfetti();
+                setTimeout(() => nextSlide(2), 1500);
+            }
+        }
+
+        function nextSlide(num) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById('slide' + num).classList.add('active');
+        }
+
+        // Confetti
+        function launchConfetti() {
+            const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff6bff', '#fff'];
+            for (let i = 0; i < 60; i++) {
+                const c = document.createElement('div');
+                c.classList.add('confetti');
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.background = colors[Math.floor(Math.random() * colors.length)];
+                c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                c.style.animationDelay = Math.random() * 1.5 + 's';
+                c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 4000);
+            }
+        }
+    </script>
+</body>
+</html>
